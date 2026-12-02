@@ -1,52 +1,34 @@
-# Daflick-MobileShop
+# Daflick-MobileShop (ระบบขายหน้าร้านมือถือ - POS Mobile Shop)
 
-## เกี่ยวกับ Laravel (About Laravel)
+เว็บแอปพลิเคชันระบบขายหน้าร้าน (Point of Sale) สำหรับร้านจำหน่ายโทรศัพท์มือถือและอุปกรณ์เสริม พัฒนาด้วย **Laravel** และ **Tailwind CSS** มาพร้อมระบบจัดการสต็อกสินค้า ระบบสมาชิกสะสมแต้ม การคำนวณภาษีมูลค่าเพิ่ม (VAT) และการออกรายงานการขายครบวงจร
 
-Laravel เป็นเว็บแอปพลิเคชันเฟรมเวิร์กที่มีไวยากรณ์ (Syntax) สวยงามและสื่อความหมายได้ชัดเจน เราเชื่อว่าการพัฒนาซอฟต์แวร์ควรเป็นประสบการณ์ที่สนุกและสร้างสรรค์ Laravel ช่วยลดความยุ่งยากในการพัฒนาด้วยการจัดเตรียมเครื่องมือสำหรับงานพื้นฐานที่ใช้บ่อยในโปรเจกต์เว็บ เช่น:
+---
 
-- [ระบบ Routing ที่เรียบง่ายและรวดเร็ว](https://laravel.com/docs/routing)
-- [Dependency Injection Container ที่ทรงพลัง](https://laravel.com/docs/container)
-- ระบบจัดเก็บ [Session](https://laravel.com/docs/session) และ [Cache](https://laravel.com/docs/cache) ที่รองรับหลายรูปแบบ
-- [Database ORM](https://laravel.com/docs/eloquent) ที่ใช้งานง่ายและสื่อความหมายตรงตัว
-- [Schema Migrations](https://laravel.com/docs/migrations) ที่รองรับฐานข้อมูลหลากหลายชนิด
-- [ระบบประมวลผล Background Job](https://laravel.com/docs/queues) ที่เสถียรและยืดหยุ่น
-- [ระบบส่งข้อมูลแบบ Real-time (Event Broadcasting)](https://laravel.com/docs/broadcasting)
+## ฟีเจอร์หลักของระบบ (Features)
 
-Laravel เข้าถึงง่าย ทรงพลัง และมีเครื่องมือครบครันสำหรับการสร้างแอปพลิเคชันขนาดใหญ่ที่ต้องการความเสถียรสูง
+- **หน้าขายหน้าร้าน (POS & Sales):** สร้างรายการขาย คำนวณส่วนลด ภาษีมูลค่าเพิ่ม (VAT) และจัดการรายการสินค้าในบิล (`SaleController`)
+- **จัดการข้อมูลสินค้า (Product Management):** เพิ่ม ลบ แก้ไขข้อมูลสินค้า พร้อมระบบอัปโหลดรูปภาพสินค้า (`ProductController`)
+- **ระบบลูกค้าและแต้มสะสม (Customer & Loyalty Points):** จัดเก็บฐานข้อมูลลูกค้าและระบบสะสมแต้มจากการซื้อสินค้า (`CustomerController`)
+- **แดชบอร์ดภาพรวม (Dashboard):** แสดงสรุปข้อมูลสำคัญและยอดขายภาพรวมของร้าน (`DashboardController`)
+- **ระบบรายงานและส่งออกไฟล์ (Reports & Export):** ดูรายงานสรุปยอดขาย ส่งออกรายงานเป็นไฟล์ **Excel** (`SalesReportExport`) และพิมพ์ใบเสร็จ/เอกสาร **PDF** (`dompdf`) (`ReportController`)
+- **ระบบยืนยันตัวตนและจัดการบัญชี (Authentication & Profile):** ระบบล็อกอิน สมัครสมาชิก รีเซ็ตรหัสผ่าน และแก้ไขข้อมูลโปรไฟล์ผู้ใช้งาน (`Auth` & `ProfileController`)[cite: 1]
 
-## การเรียนรู้ Laravel (Learning Laravel)
+---
 
-Laravel มี [เอกสารคู่มือ (Documentation)](https://laravel.com/docs) และคลังวิดีโอสอนใช้งานที่ครอบคลุมที่สุดในบรรดาเฟรมเวิร์กสมัยใหม่ ทำให้เริ่มต้นใช้งานได้ง่าย คุณสามารถลองเรียนผ่าน [Laravel Bootcamp](https://bootcamp.laravel.com) ซึ่งจะแนะนำการสร้างเว็บแอปพลิเคชันด้วย Laravel ตั้งแต่เริ่มต้น
+## เทคโนโลยีที่ใช้ (Tech Stack)
 
-หากไม่ชอบการอ่าน [Laracasts](https://laracasts.com) ช่วยคุณได้ โดยมีวิดีโอสอนนับพันรายการครอบคลุมทั้ง Laravel, PHP สมัยใหม่, การทำ Unit Testing และ JavaScript เพื่ออัปสกิลการเขียนโค้ดของคุณ
+- **Backend:** PHP / Laravel Framework[cite: 1]
+- **Frontend:** Blade Templates, Tailwind CSS, Alpine.js, Vite[cite: 1]
+- **Database:** SQLite / MySQL (รองรับการรัน Migration)[cite: 1]
+- **Libraries & Packages:**
+  - `Laravel Excel` (สำหรับส่งออกรายงานการขาย)[cite: 1]
+  - `DomPDF` (สำหรับสร้างเอกสาร PDF / ใบเสร็จ)[cite: 1]
 
-## ผู้สนับสนุน Laravel (Laravel Sponsors)
+---
 
-ขอขอบคุณผู้สนับสนุนหลักที่ร่วมสมทบทุนในการพัฒนา Laravel หากสนใจร่วมเป็นผู้สนับสนุน สามารถดูรายละเอียดได้ที่ [โครงการ Laravel Partners](https://partners.laravel.com)
+## วิธีการติดตั้งและใช้งาน (Installation)
 
-### พันธมิตรระดับพรีเมียม (Premium Partners)
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## การมีส่วนร่วมพัฒนา (Contributing)
-
-ขอบคุณที่สนใจร่วมพัฒนาเฟรมเวิร์ก Laravel สามารถอ่านแนวทางการมีส่วนร่วมได้ที่ [เอกสารคู่มือ Laravel](https://laravel.com/docs/contributions)
-
-## หลักปฏิบัติของชุมชน (Code of Conduct)
-
-เพื่อให้ชุมชน Laravel เป็นพื้นที่ที่เปิดกว้างสำหรับทุกคน โปรดศึกษาและปฏิบัติตาม [หลักปฏิบัติของชุมชน (Code of Conduct)](https://laravel.com/docs/contributions#code-of-conduct)
-
-## การแจ้งช่องโหว่ด้านความปลอดภัย (Security Vulnerabilities)
-
-หากพบช่องโหว่ด้านความปลอดภัยใน Laravel โปรดส่งอีเมลแจ้ง Taylor Otwell ได้ที่ [taylor@laravel.com](mailto:taylor@laravel.com) ช่องโหว่ทั้งหมดจะได้รับการตรวจสอบและแก้ไขอย่างเร่งด่วน
-
-## สัญญาอนุญาต (License)
-
-เฟรมเวิร์ก Laravel เป็นซอฟต์แวร์โอเพนซอร์สภายใต้สัญญาอนุญาต [MIT license](https://opensource.org/licenses/MIT)
+1. **โคลนโปรเจกต์ (Clone Repository):**
+   ```bash
+   git clone [https://github.com/Wattana2005/Daflick-MobileShop.git](https://github.com/Wattana2005/Daflick-MobileShop.git)
+   cd Daflick-MobileShop
