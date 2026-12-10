@@ -11,18 +11,18 @@
 - **ระบบลูกค้าและแต้มสะสม (Customer & Loyalty Points):** จัดเก็บฐานข้อมูลลูกค้าและระบบสะสมแต้มจากการซื้อสินค้า (`CustomerController`)
 - **แดชบอร์ดภาพรวม (Dashboard):** แสดงสรุปข้อมูลสำคัญและยอดขายภาพรวมของร้าน (`DashboardController`)
 - **ระบบรายงานและส่งออกไฟล์ (Reports & Export):** ดูรายงานสรุปยอดขาย ส่งออกรายงานเป็นไฟล์ **Excel** (`SalesReportExport`) และพิมพ์ใบเสร็จ/เอกสาร **PDF** (`dompdf`) (`ReportController`)
-- **ระบบยืนยันตัวตนและจัดการบัญชี (Authentication & Profile):** ระบบล็อกอิน สมัครสมาชิก รีเซ็ตรหัสผ่าน และแก้ไขข้อมูลโปรไฟล์ผู้ใช้งาน (`Auth` & `ProfileController`)[cite: 1]
+- **ระบบยืนยันตัวตนและจัดการบัญชี (Authentication & Profile):** ระบบล็อกอิน สมัครสมาชิก รีเซ็ตรหัสผ่าน และแก้ไขข้อมูลโปรไฟล์ผู้ใช้งาน (`Auth` & `ProfileController`)
 
 ---
 
 ## เทคโนโลยีที่ใช้ (Tech Stack)
 
-- **Backend:** PHP / Laravel Framework[cite: 1]
-- **Frontend:** Blade Templates, Tailwind CSS, Alpine.js, Vite[cite: 1]
-- **Database:** SQLite / MySQL (รองรับการรัน Migration)[cite: 1]
+- **Backend:** PHP / Laravel Framework
+- **Frontend:** Blade Templates, Tailwind CSS, Alpine.js, Vite
+- **Database:** SQLite / MySQL (รองรับการรัน Migration)
 - **Libraries & Packages:**
-  - `Laravel Excel` (สำหรับส่งออกรายงานการขาย)[cite: 1]
-  - `DomPDF` (สำหรับสร้างเอกสาร PDF / ใบเสร็จ)[cite: 1]
+  - `Laravel Excel` (สำหรับส่งออกรายงานการขาย)
+  - `DomPDF` (สำหรับสร้างเอกสาร PDF / ใบเสร็จ)
 
 ---
 
