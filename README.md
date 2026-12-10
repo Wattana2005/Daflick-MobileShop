@@ -1,34 +1,162 @@
-# Daflick-MobileShop (ระบบขายหน้าร้านมือถือ - POS Mobile Shop)
 
-เว็บแอปพลิเคชันระบบขายหน้าร้าน (Point of Sale) สำหรับร้านจำหน่ายโทรศัพท์มือถือและอุปกรณ์เสริม พัฒนาด้วย **Laravel** และ **Tailwind CSS** มาพร้อมระบบจัดการสต็อกสินค้า ระบบสมาชิกสะสมแต้ม การคำนวณภาษีมูลค่าเพิ่ม (VAT) และการออกรายงานการขายครบวงจร
+# Daflick MobileShop
 
----
+## Project Overview
 
-## ฟีเจอร์หลักของระบบ (Features)
+Daflick MobileShop is a web-based Point of Sale (POS) and store management system designed for mobile phone and accessories stores.
 
-- **หน้าขายหน้าร้าน (POS & Sales):** สร้างรายการขาย คำนวณส่วนลด ภาษีมูลค่าเพิ่ม (VAT) และจัดการรายการสินค้าในบิล (`SaleController`)
-- **จัดการข้อมูลสินค้า (Product Management):** เพิ่ม ลบ แก้ไขข้อมูลสินค้า พร้อมระบบอัปโหลดรูปภาพสินค้า (`ProductController`)
-- **ระบบลูกค้าและแต้มสะสม (Customer & Loyalty Points):** จัดเก็บฐานข้อมูลลูกค้าและระบบสะสมแต้มจากการซื้อสินค้า (`CustomerController`)
-- **แดชบอร์ดภาพรวม (Dashboard):** แสดงสรุปข้อมูลสำคัญและยอดขายภาพรวมของร้าน (`DashboardController`)
-- **ระบบรายงานและส่งออกไฟล์ (Reports & Export):** ดูรายงานสรุปยอดขาย ส่งออกรายงานเป็นไฟล์ **Excel** (`SalesReportExport`) และพิมพ์ใบเสร็จ/เอกสาร **PDF** (`dompdf`) (`ReportController`)
-- **ระบบยืนยันตัวตนและจัดการบัญชี (Authentication & Profile):** ระบบล็อกอิน สมัครสมาชิก รีเซ็ตรหัสผ่าน และแก้ไขข้อมูลโปรไฟล์ผู้ใช้งาน (`Auth` & `ProfileController`)
+The application supports daily store operations, including sales transactions, product and inventory management, customer loyalty points, and sales reporting.
 
----
+This project was developed as an academic project at Mahanakorn University of Technology in 2025.
 
-## เทคโนโลยีที่ใช้ (Tech Stack)
+## Features
 
-- **Backend:** PHP / Laravel Framework
-- **Frontend:** Blade Templates, Tailwind CSS, Alpine.js, Vite
-- **Database:** SQLite / MySQL (รองรับการรัน Migration)
-- **Libraries & Packages:**
-  - `Laravel Excel` (สำหรับส่งออกรายงานการขาย)
-  - `DomPDF` (สำหรับสร้างเอกสาร PDF / ใบเสร็จ)
+- **Dashboard:** Displays an overview of sales and important store information.
+- **Point of Sale (POS):** Processes sales transactions and calculates discounts and VAT.
+- **Product Management:** Supports adding, editing, deleting, and managing product information.
+- **Inventory Management:** Manages product stock and availability.
+- **Customer Management:** Stores customer information and manages loyalty points.
+- **Sales Reports:** Provides sales summaries and report generation.
+- **Report Export:** Supports Excel exports and PDF document generation.
+- **Authentication:** Provides login, registration, password reset, and profile management.
 
----
+## Tech Stack
 
-## วิธีการติดตั้งและใช้งาน (Installation)
+| Category | Technologies |
+| --- | --- |
+| Backend | PHP, Laravel 12 |
+| Frontend | Blade, Tailwind CSS, Alpine.js |
+| Database | MySQL / SQLite |
+| Build Tool | Vite |
+| Report Export | Laravel Excel, DomPDF |
+| Version Control | Git, GitHub |
 
-1. **โคลนโปรเจกต์ (Clone Repository):**
-   ```bash
-   git clone [https://github.com/Wattana2005/Daflick-MobileShop.git](https://github.com/Wattana2005/Daflick-MobileShop.git)
-   cd Daflick-MobileShop
+## Project Structure
+
+```text
+Daflick-MobileShop/
+├── app/          # Application logic, controllers, and models
+├── config/       # Application configuration
+├── database/     # Migrations, factories, and seeders
+├── public/       # Public assets
+├── resources/    # Blade templates and frontend resources
+├── routes/       # Application routes
+├── storage/      # Application storage
+├── tests/        # Test files
+├── composer.json
+├── package.json
+└── .env.example
+```
+
+## Getting Started
+
+### Prerequisites
+
+- PHP 8.2 or later
+- Composer
+- Node.js and npm
+- MySQL or SQLite
+- Git
+
+### Installation
+
+1. Clone the repository.
+
+```bash
+git clone https://github.com/Wattana2005/Daflick-MobileShop.git
+cd Daflick-MobileShop
+```
+
+2. Install project dependencies.
+
+```bash
+composer install
+npm install
+```
+
+3. Create the environment configuration file.
+
+For Windows:
+
+```bash
+copy .env.example .env
+```
+
+For macOS or Linux:
+
+```bash
+cp .env.example .env
+```
+
+4. Generate the application key.
+
+```bash
+php artisan key:generate
+```
+
+5. Create a MySQL database and configure the database connection in the `.env` file.
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=daflick_mobileshop
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Update the database credentials according to your local environment.
+
+Alternatively, SQLite can be used by following the default configuration in `.env.example` and creating the SQLite database file.
+
+6. Run database migrations.
+
+```bash
+php artisan migrate
+```
+
+7. Create the public storage link.
+
+```bash
+php artisan storage:link
+```
+
+8. Start the frontend development server.
+
+```bash
+npm run dev
+```
+
+9. Open another terminal and start the Laravel development server.
+
+```bash
+php artisan serve
+```
+
+10. Open the application in your browser.
+
+```text
+http://127.0.0.1:8000
+```
+
+## Learning Outcomes
+
+This project provided practical experience in:
+
+- Web application development using Laravel.
+- Database design and management.
+- CRUD operations and MVC architecture.
+- User authentication and sales transaction processing.
+- Report generation and data export.
+
+## Project Information
+
+- Project Type: Academic Project
+- Year: 2025
+- University: Mahanakorn University of Technology
+
+## GitHub
+
+Wattana Kongthong
+
+https://github.com/Wattana2005
